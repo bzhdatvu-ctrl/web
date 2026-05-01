@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Rainbow Text</title>
+
+<style>
+body {
+  background: #0d0d0d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: monospace;
+  margin: 0;
+}
+
+.box {
+  background: #111;
+  padding: 20px 40px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.text {
+  font-size: 18px;
+  margin: 10px 0;
+  font-weight: bold;
+  background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: move 3s linear infinite;
+}
+
+#terminal {
+  color: #00ff00;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin-top: 20px;
+}
+
+@keyframes move {
+  0% { background-position: 0%; }
+  100% { background-position: 200%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <div class="text"> HBIT - VUA SINH TỒN </div>
+  <div class="text"> HBIT - VUA SINH TỒN </div>
+  <div class="text"> HBIT - VUA SINH TỒN </div>
+  <div class="text"> HBIT - VUA SINH TỒN </div>
+  <div class="text"> HBIT - VUA SINH TỒN</div>
+  
+  <div id="terminal"></div>
+</div>
+
+<script>
+const lines = [
+"[hucmeomeo@server] ~ $ Kết nối hệ thống...",
+"[hucmeomeo@server] ~ $ Kích hoạt vô hiệu hóa tường lửa...",
+"[hucmeomeo@server] ~ $ Success vô hiệu hóa tường lửa...",
+"[hucmeomeo@server] ~ $ Quét thông tin thiết bị...",
+"[hucmeomeo@server] ~ $ Success thu thập thông tin.",
+"[hucmeomeo@server] ~ $ Send Account about Admin"
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+
+function type() {
+  if (lineIndex < lines.length) {
+    let currentLine = lines[lineIndex];
+
+    if (charIndex < currentLine.length) {
+      document.getElementById("terminal").innerHTML += currentLine.charAt(charIndex);
+      charIndex++;
+      setTimeout(type, 30);
+    } else {
+      document.getElementById("terminal").innerHTML += "\n";
+      lineIndex++;
+      charIndex = 0;
+      setTimeout(type, 300);
+    }
+  }
+}
+
+type();
+</script>
+
+</body>
+</html>
